@@ -2082,6 +2082,27 @@ function HistorialTab({anio, setAnio}) {
           );
         })}
       </div>
+      {(()=>{
+        const fm=n=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(n);
+        const tMi=H.reduce((a,h)=>a+(h.gmi||0),0);
+        const tMa=H.reduce((a,h)=>a+(h.gma||0),0);
+        const tTot=H.reduce((a,h)=>a+(h.tot||0),0);
+        return <div style={{background:"#fff",borderRadius:16,padding:16,marginBottom:14,border:"2px solid #C4687A"}}>
+          <div style={{fontSize:11,color:"#E8A0A8",letterSpacing:2,textTransform:"uppercase",marginBottom:12,fontWeight:"bold"}}>Totales {anio}</div>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:13,marginBottom:6}}>
+            <span style={{color:"#8B6070"}}>Minorista</span>
+            <span style={{color:"#C4687A",fontWeight:"bold"}}>{fm(tMi)}</span>
+          </div>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:13,marginBottom:6}}>
+            <span style={{color:"#8B6070"}}>Mayorista</span>
+            <span style={{color:"#7BAE84",fontWeight:"bold"}}>{fm(tMa)}</span>
+          </div>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:15,paddingTop:8,borderTop:"1px solid #F0D0D8"}}>
+            <span style={{color:"#5C3340",fontWeight:"bold"}}>Total {anio}</span>
+            <span style={{color:"#D4845A",fontWeight:"bold"}}>{fm(tTot)}</span>
+          </div>
+        </div>;
+      })()}
     </div>
   );
 }
