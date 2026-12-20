@@ -359,6 +359,8 @@ function App() {
     const refPeds = db.ref("peds");
     refPeds.on("value", snap => {
       const v=snap.val();
+      // Semana especial 20/12 al 27/12/2026: reubica pedidos que llegaron con la semana vieja (formulario en cache)
+      if(v) Object.keys(v).forEach(k=>{ const p=v[k]; if(p && p.semana==="Pedido semanal 14/12/2026 - 20/12/2026" && p.id>=1797767122550 && p.id<1798426800000){ db.ref("peds/"+k+"/semana").set("Pedido semanal 20/12/2026 - 27/12/2026"); } });
       if(v) setPeds(Object.values(v).sort((a,b)=>b.id-a.id));
       else setPeds([]);
     });
