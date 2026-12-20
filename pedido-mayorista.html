@@ -312,6 +312,8 @@ const dbFB = firebase.database();
 
   function obtenerSemana() {
     const hoy = new Date();
+    // Excepcion unica: semana especial del 20/12/2026 al 27/12/2026
+    if (hoy.getFullYear()===2026 && hoy.getMonth()===11 && hoy.getDate()>=20 && hoy.getDate()<=27) return "Pedido semanal 20/12/2026 - 27/12/2026";
     const day = hoy.getDay();
     // Semana lunes a domingo
     const diff = day===0 ? -6 : 1-day;

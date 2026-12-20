@@ -117,6 +117,8 @@ const fmt = n => "$" + Math.round(n).toLocaleString("es-AR");
 
 const getSem = () => {
   const d = new Date();
+  // Excepcion unica: semana especial del 20/12/2026 al 27/12/2026
+  if (d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()>=20 && d.getDate()<=27) return "Pedido semanal 20/12/2026 - 27/12/2026";
   const day = d.getDay(); // 0=Sun, 1=Mon
   const diff = day===0 ? -6 : 1-day; // go back to Monday
   const lun = new Date(d); lun.setDate(d.getDate()+diff);
