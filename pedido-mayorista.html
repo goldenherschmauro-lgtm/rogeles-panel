@@ -287,13 +287,20 @@ const dbFB = firebase.database();
 
 <script>
   // Precios
-  const PRECIOS = {
+  // Desde el 1 de enero de 2027 rigen los precios nuevos (mayorista = minorista - 22% exacto)
+  const PRECIOS_NUEVOS = new Date() >= new Date(2027,0,1);
+  const PRECIOS = PRECIOS_NUEVOS ? {
+    entero:   {label:"ENTERO",   precio:66300, costo:57900, gan:8400},
+    medio:    {label:"MEDIANO",  precio:50700, costo:42700, gan:8000},
+    cuarto:   {label:"PEQUENO",  precio:39000, costo:34400, gan:4600},
+    rogelito: {label:"PORCION",  precio:42120, costo:37600, gan:4520}
+  } : {
     entero:   {label:"ENTERO",   precio:63000, costo:54400, gan:8600},
     medio:    {label:"MEDIANO",  precio:48000, costo:40050, gan:7950},
     cuarto:   {label:"PEQUENO",  precio:38000, costo:32500, gan:5500},
     rogelito: {label:"PORCION",  precio:42120, costo:37600, gan:4520}
   };
-  const PRECIOS_COSTO = {entero:54400, medio:40050, cuarto:32500, rogelito:37600};
+  const PRECIOS_COSTO = PRECIOS_NUEVOS ? {entero:57900, medio:42700, cuarto:34400, rogelito:37600} : {entero:54400, medio:40050, cuarto:32500, rogelito:37600};
   const CAFE_PRODS = {
     peru250: {label:"Peru Blend 250gr", precio:22100, costo:16023, gan:6077, minimo:1},
     col250: {label:"Colombia La Plata 250gr", precio:24225, costo:14632, gan:9593, minimo:1},
